@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>ONTOP AI — Your AI Workspace</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c31;--panel2:#1b2740;--text:#eef3ff;--muted:#9eacc8;--line:#293752;--accent:#8b7cff;--cyan:#55d6e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#24204b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 17px 50px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}.brand{font-size:21px;font-weight:850;letter-spacing:.4px}.brand span{color:var(--accent)}.pill{border:1px solid #43506e;border-radius:99px;padding:5px 11px;color:#b9c6e4;font-size:12px}
+.hero{text-align:center;margin-bottom:34px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.08;margin:12px 0}.grad{background:linear-gradient(90deg,#a99cff,#63ddec);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:25px 0}.tool{background:linear-gradient(145deg,#17223a,#111a2d);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;color:var(--text);cursor:pointer;min-height:138px;transition:.2s}.tool:hover,.tool.active{border-color:var(--accent);transform:translateY(-2px)}.ico{font-size:25px}.tool h3{margin:9px 0 2px;font-size:16px}.tool p{margin:0;color:var(--muted);font-size:13px}.workspace{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:19px}.workspace h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}label{display:block;font-size:13px;color:#cbd6ed;margin:12px 0 6px}textarea,input,select{width:100%;background:#0d1528;color:var(--text);border:1px solid #344361;border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:105px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--accent)}button.primary{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(100deg,#7868f4,#4cafd8);color:white;font-weight:750;margin-top:13px;width:100%;cursor:pointer}.output{display:none;margin-top:15px;padding:14px;border:1px solid #344361;border-radius:12px;background:#0d1528;white-space:pre-wrap;color:#dce6ff}.note{color:#8291ae;font-size:12px;margin-top:17px;text-align:center}.footer{text-align:center;color:#7887a4;font-size:12px;margin-top:28px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tool{min-height:150px}.workspace{padding:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav"><div class="brand">ONTOP <span>AI</span></div><div class="pill">BETA · FREE START</div></header>
+  <section class="hero">
+    <div class="eyebrow">ONE PLATFORM · FOUR AI POWERS</div>
+    <h1>Your AI. <span class="grad">Your World.</span></h1>
+    <p id="tagline">Your smart workspace for writing, chatting, emails and learning.</p>
+  </section>
+  <div class="grid">
+    <button class="tool active" data-tool="chat"><div class="ico">💬</div><h3>AI Chatbot</h3><p>Ask questions and explore ideas</p></button>
+    <button class="tool" data-tool="writer"><div class="ico">✍️</div><h3>AI Writer</h3><p>Create posts, stories and content</p></button>
+    <button class="tool" data-tool="email"><div class="ico">✉️</div><h3>AI Email</h3><p>Draft clear, helpful emails</p></button>
+    <button class="tool" data-tool="study"><div class="ico">🎓</div><h3>AI Study</h3><p>Understand topics and revise</p></button>
+  </div>
+  <section class="workspace">
+    <h2 id="toolTitle">AI Chatbot</h2>
+    <p class="sub" id="toolDesc">Ask a question to get started.</p>
+    <label for="prompt" id="promptLabel">Your question</label>
+    <textarea id="prompt" placeholder="Type your question here..."></textarea>
+    <label for="language">Response language / जवाब की भाषा</label>
+    <select id="language"><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Both" selected>English + Hindi</option></select>
+    <button class="primary" id="generate">Create response / जवाब तैयार करें</button>
+    <div class="output" id="output"></div>
+    <p class="note">Starter preview: this page is the website interface. Connect an AI model/API to enable real AI-generated answers.</p>
+  </section>
+  <div class="footer">© 2026 ONTOP AI · Built to help you do more.</div>
+</div>
+<script>
+const tools={
+ chat:{title:"AI Chatbot",desc:"Ask a question to get started.",label:"Your question",placeholder:"What would you like to know?"},
+ writer:{title:"AI Writer",desc:"Create useful content from your idea.",label:"What should I write?",placeholder:"Example: Write a short introduction about renewable energy."},
+ email:{title:"AI Email Generator",desc:"Plan a polite and clear email.",label:"Describe your email",placeholder:"Example: Write an email to request leave for two days."},
+ study:{title:"AI Study Assistant",desc:"Learn a topic in simple language.",label:"What topic are you studying?",placeholder:"Example: Explain photosynthesis for a class 8 student."}
+};
+let selected="chat";
+document.querySelectorAll(".tool").forEach(b=>b.addEventListener("click",()=>{
+ selected=b.dataset.tool;document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("active",x===b));
+ const t=tools[selected];document.getElementById("toolTitle").textContent=t.title;document.getElementById("toolDesc").textContent=t.desc;document.getElementById("promptLabel").textContent=t.label;document.getElementById("prompt").placeholder=t.placeholder;document.getElementById("output").style.display="none";
+}));
+document.getElementById("generate").addEventListener("click",()=>{
+ const p=document.getElementById("prompt").value.trim(),lang=document.getElementById("language").value,out=document.getElementById("output");
+ if(!p){out.textContent="Please enter a question or idea first. / पहले अपना सवाल या आइडिया लिखें।";out.style.display="block";return;}
+ out.textContent="Your request is ready to send to an AI model:\n\nTool: "+tools[selected].title+"\nLanguage: "+lang+"\nPrompt: "+p+"\n\nNext step: connect a secure AI backend/API to generate the actual answer. Never put a private API key directly in this public webpage.";
+ out.style.display="block";
+});
+</script>
+</body>
+</html>
